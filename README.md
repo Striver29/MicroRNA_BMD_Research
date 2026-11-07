@@ -12,6 +12,23 @@ numbers.
 
 ---
 
+## Where the inputs come from
+
+You do not need to download or prepare any input by hand.
+
+| Input | How you get it |
+|---|---|
+| Input tables in `inputs/auto/`: microRNA families, predicted targets, 3'UTR lengths, fibrosis gene sets, fibroblast markers, sample sheet | Included in the repository; `git clone` gives you them (about 14 MB) |
+| `data/processed/gene_matrix.rds`, the gene-by-sample expression matrix | Included in the repository (5 MB) |
+| The raw microarray files (34 CEL files from GSE109178, 217 MB) | Downloaded automatically from GEO by step 1 of the pipeline. Needs an internet connection, no account |
+| TargetScan 8.0, miRNA Tissue Atlas 2025 and MSigDB source files | Only needed if you want to rebuild the input tables yourself; see the optional section near the end |
+
+**Leave the `inputs/` folder itself empty.** Every script reads `inputs/<file>` if it exists and
+falls back to `inputs/auto/<file>` otherwise, so a file you place directly in `inputs/` replaces
+ours and changes the results.
+
+---
+
 ## Reproducing our results
 
 Run every command from the top folder of the repository.
