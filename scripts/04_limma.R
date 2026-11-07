@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 04_limma.R -- limma on the gene matrix, three contrasts.  CLAUDE.md s6 step 4.
+# 04_limma.R -- limma on the gene matrix, three contrasts.  Pipeline step 4.
 suppressPackageStartupMessages({library(data.table); library(limma)})
 set.seed(1)
 

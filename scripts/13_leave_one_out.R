@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # 13_leave_one_out.R -- does the top-family list depend on any single sample?
-# CLAUDE.md s6 step 13. Drops each BMD (11 runs) and each control (6 runs); also
+# Pipeline step 13. Drops each BMD (11 runs) and each control (6 runs); also
 # a dedicated run without GSM2934804 (the disputed-severity BMD sample).
 suppressPackageStartupMessages({library(data.table); library(limma); library(fgsea)
                                 library(BiocParallel); library(ggplot2)})

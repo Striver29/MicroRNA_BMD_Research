@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Re-check every number in docs/WRITEUP_PLAN.md against the frozen result tables.
+"""Re-check every number the paper reports against the frozen result tables.
 Reads results/tables/*.tsv and inputs/auto/*.tsv only; computes nothing new. Needs pandas + numpy.
 Usage (from the repo root): python3 scripts/check_writeup_numbers.py [repo_root] [out.tsv]
-Written 7 Nov 2026 for the pre-submission check; see docs/verification_7nov.md."""
+Written 7 Nov 2026 for the pre-submission check."""
 import pandas as pd, numpy as np, math, re, sys, os
 R = sys.argv[1] if len(sys.argv) > 1 else "."; T = f"{R}/results/tables"; I = f"{R}/inputs/auto"
 OUT = sys.argv[2] if len(sys.argv) > 2 else None
@@ -91,7 +91,7 @@ chk("4.8", "ruler +0.2686 log2 = 20.5% linear", "0.2686 / 20.5%", f"{mt - mo:.4f
 # ---------- 5.1 smoke / step 7 ----------
 sm = rd("06_smoke_fgsea_DMDvsCtrl.tsv"); w = rd("07_fgsea_wide.tsv")
 r = sm[sm.family_id == "miR-29-3p"].iloc[0]
-chk("5.1", "smoke test miR-29 NES +2.22, padj 5.4e-35 (CLAUDE.md status block)", "2.22 / 5.4e-35", f"{r.NES:.2f} / {r.padj:.1e}")
+chk("5.1", "smoke test miR-29 NES +2.22, padj 5.4e-35", "2.22 / 5.4e-35", f"{r.NES:.2f} / {r.padj:.1e}")
 chk("5.1", "smoke test miR-29 rank by padj = 3", 3, int(r.rank_by_padj))
 chk("5.1", "smoke test miR-29 rank by NES = 2", 2, int((sm.NES > r.NES).sum() + 1))
 rw = w[w.family_id == "miR-29-3p"].iloc[0]

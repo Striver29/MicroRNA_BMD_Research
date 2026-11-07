@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 07_fgsea_all.R -- fgsea for all three contrasts + the leading-edge network. CLAUDE.md s6 step 7.
+# 07_fgsea_all.R -- fgsea for all three contrasts + the leading-edge network. Pipeline step 7.
 suppressPackageStartupMessages({library(data.table); library(fgsea); library(ggplot2)})
 set.seed(42)
 

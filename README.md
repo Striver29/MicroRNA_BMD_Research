@@ -6,10 +6,6 @@ footprints in 6 control, 11 Becker (BMD) and 17 Duchenne (DMD) vastus lateralis 
 `results/`. This README explains how to regenerate them yourself and confirm you get the same
 numbers.
 
-- What the analysis found, step by step: `docs/FULL_RESEARCH_DOCUMENT.md`
-- What goes in the paper, with every number: `docs/WRITEUP_PLAN.md`
-- Where each number comes from: `docs/results_log.md` and `docs/methods_log.md`
-
 ---
 
 ## Where the inputs come from
@@ -232,4 +228,3 @@ script reports `best match GSM2934813 ... r=1.000000 differing=0`.
 | `inputs/auto/` | Input tables the scripts read (microRNA families, targets, 3'UTR lengths, gene sets) |
 | `data/processed/` | `gene_matrix.rds`, the gene-by-sample expression matrix |
 | `results/tables/`, `results/figures/`, `results/rds/` | Our recorded results |
-| `docs/` | Write-up, methods and results logs, fact-checks |

@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 10a_ecm_removed.R -- is the footprint just the scar genes?  CLAUDE.md s6 step 10a.
+# 10a_ecm_removed.R -- is the footprint just the scar genes?  Pipeline step 10a.
 # Drop every matrisome-core gene from the ranked list and rerun fgsea.
 suppressPackageStartupMessages({library(data.table); library(fgsea); library(ggplot2)})
 set.seed(42)

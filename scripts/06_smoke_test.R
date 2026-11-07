@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # 06_smoke_test.R -- the positive control: does miR-29 come out in DMD vs control?
-# CLAUDE.md s6 step 6.  GO = NES > 0 and padj < 0.05.
+# Pipeline step 6.  GO = NES > 0 and padj < 0.05.
 suppressPackageStartupMessages({library(data.table); library(fgsea); library(ggplot2)})
 set.seed(42)
 
@@ -40,7 +40,7 @@ print(r[, .(family_id = pathway, size, NES = round(NES, 3), pval = signif(pval, 
 verdict <- if (nrow(r) && r$NES[1] > 0 && r$padj[1] < 0.05) "GO" else
            if (nrow(r) && r$NES[1] > 0 && r$pval[1] < 0.05) "BORDERLINE" else "NO-GO"
 cat("\nVERDICT:", verdict, "\n")
-cat("Direction rule (CLAUDE.md s1): NES > 0 means miR-29 targets bunch at the UP end of the\n")
+cat("Direction rule: NES > 0 means miR-29 targets bunch at the UP end of the\n")
 cat("DMD-vs-control list, i.e. miR-29 is predicted LESS active in DMD. That is the published\n")
 cat("direction (miR-29 is reduced in DMD), so NES > 0 is the result we needed to see.\n")
 

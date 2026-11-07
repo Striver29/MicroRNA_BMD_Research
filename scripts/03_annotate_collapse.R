@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 03_annotate_collapse.R -- probes -> HGNC symbols, one probe per gene.  CLAUDE.md s6 step 3.
+# 03_annotate_collapse.R -- probes -> HGNC symbols, one probe per gene.  Pipeline step 3.
 suppressPackageStartupMessages({library(data.table); library(AnnotationDbi); library(hgu133plus2.db)})
 set.seed(1)
 
@@ -12,7 +12,7 @@ map <- as.data.table(map)[!is.na(SYMBOL)]
 n_probe_all <- nrow(mat)
 n_mapped <- uniqueN(map$PROBEID)
 
-# a probe that hits >1 symbol is ambiguous -> drop it (CLAUDE.md step 3)
+# a probe that hits >1 symbol is ambiguous -> drop it (step 3)
 multi <- map[, .N, by = PROBEID][N > 1, PROBEID]
 map <- map[!PROBEID %in% multi]
 cat("probes total           :", n_probe_all, "\n")
@@ -21,7 +21,7 @@ cat("probes dropped, no sym :", n_probe_all - n_mapped, "\n")
 cat("probes dropped, multi  :", length(multi), "\n")
 cat("probes kept            :", uniqueN(map$PROBEID), "\n")
 
-# collapse: per gene keep the probe with the highest mean expression (CLAUDE.md s10 default)
+# collapse: per gene keep the probe with the highest mean expression (project default)
 rm_ <- rowMeans(mat)
 map[, mean_expr := rm_[PROBEID]]
 setorder(map, SYMBOL, -mean_expr)

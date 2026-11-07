@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 02_rma_qc.R -- RMA on the 34 included CELs + QC without scatter plots.  CLAUDE.md s6 step 2.
+# 02_rma_qc.R -- RMA on the 34 included CELs + QC without scatter plots.  Pipeline step 2.
 suppressPackageStartupMessages({library(data.table); library(oligo); library(ggplot2)})
 set.seed(1)
 
@@ -132,4 +132,4 @@ ggsave("results/figures/02_qc_within_group_cor.png", pc, width = 6, height = 6, 
 cat("Wrote results/figures/02_qc_nuse.png and 02_qc_within_group_cor.png\n")
 
 qc[, flagged := gsm %in% bad]
-if (any(qc$flagged)) cat("\n*** STOP (CLAUDE.md s6 step 2): Aziz decides keep or drop. ***\n")
+if (any(qc$flagged)) cat("\n*** STOP (step 2): Aziz decides keep or drop. ***\n")

@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
 # 01_download_labels.R -- get GSE109178 metadata + CEL files, build the sample sheet.
-# CLAUDE.md s6 step 1.  Confirms 6 control / 11 BMD / 17 DMD / 15 LGMD and records control ages.
+# Pipeline step 1.  Confirms 6 control / 11 BMD / 17 DMD / 15 LGMD and records control ages.
 #
-# NOTE (deviation, logged in docs/methods_log.md): ftp.ncbi.nlm.nih.gov returns HTTP 403 for
+# NOTE (deviation): ftp.ncbi.nlm.nih.gov returns HTTP 403 for
 # file objects from this machine, so GEOquery::getGEO()/getGEOSuppFiles() cannot reach the
 # series matrix or the supplementary tar. We therefore use the two official GEO web endpoints:
 #   metadata : https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE109178&targ=gsm&form=text&view=brief

@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 11_utr_matched.R -- 3'UTR-length-matched null.  CLAUDE.md s6 step 11.
+# 11_utr_matched.R -- 3'UTR-length-matched null.  Pipeline step 11.
 #
 # Why: a gene with a long 3'UTR has room for many microRNA sites, so it appears on many
 # target lists. Long-UTR genes also behave alike in disease. A plain random gene set is

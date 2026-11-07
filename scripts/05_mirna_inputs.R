@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
-# 05_mirna_inputs.R -- build the family -> target-gene sets used by fgsea.  CLAUDE.md s6 step 5.
+# 05_mirna_inputs.R -- build the family -> target-gene sets used by fgsea.  Pipeline step 5.
 suppressPackageStartupMessages(library(data.table))
 set.seed(1)
-MIN_TARGETS <- 15L            # CLAUDE.md s10 default: >= 15 targets after intersecting, no cap
+MIN_TARGETS <- 15L            # project default: >= 15 targets after intersecting, no cap
 
 pick <- function(f) {
   a <- file.path("inputs", f); b <- file.path("inputs/auto", f)

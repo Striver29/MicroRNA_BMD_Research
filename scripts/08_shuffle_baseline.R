@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 08_shuffle_baseline.R -- the shared-control trap.  CLAUDE.md s6 step 8.
+# 08_shuffle_baseline.R -- the shared-control trap.  Pipeline step 8.
 #
 # Why this exists.  BMD-vs-control and DMD-vs-control are both measured against the SAME
 # 6 controls. Any fluke in those 6 controls pushes BOTH comparisons the same way, so the
@@ -48,7 +48,7 @@ one <- function(i) {
        nes_bmd = nes[[1]], nes_dmd = nes[[2]])
 }
 
-## ---- timing first (CLAUDE.md: time 5 iterations and extrapolate) ----------
+## ---- timing first (time 5 iterations and extrapolate) ----------
 t0 <- Sys.time(); invisible(lapply(1:5, one)); el <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
 per <- el / 5
 cat(sprintf("\nTiming: %.1f s for 5 iterations = %.2f s each (serial).\n", el, per))

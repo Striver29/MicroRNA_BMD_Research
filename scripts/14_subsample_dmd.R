@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # 14_subsample_dmd.R -- is BMD's weaker signal just a sample-size effect?
-# CLAUDE.md s6 step 14. Cut DMD down to 11 samples, 100 draws, and compare.
+# Pipeline step 14. Cut DMD down to 11 samples, 100 draws, and compare.
 suppressPackageStartupMessages({library(data.table); library(limma); library(fgsea)
                                 library(BiocParallel); library(ggplot2)})
 set.seed(20261106)

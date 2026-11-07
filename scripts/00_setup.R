@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # 00_setup.R -- install everything the pipeline needs, record the environment.
-# Per CLAUDE.md s6 step 0.
+# Pipeline step 0.
 
 options(
   repos = c(CRAN = "https://cloud.r-project.org"),

@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # 10b_detection_limit.R -- how big a footprint would we need to catch at n = 11?
-# CLAUDE.md s6 step 10b.
+# Pipeline step 10b.
 #
 # The idea in one line: we PLANT a fake microRNA footprint of known size in the 11 BMD
 # samples, then see how often our own pipeline finds it.

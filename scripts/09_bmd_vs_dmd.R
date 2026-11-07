@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # 09_bmd_vs_dmd.R -- the direct comparison, where the shared controls cancel out.
-# CLAUDE.md s6 step 9.  Shuffles BMD/DMD labels among the 28 patients only (11/17).
+# Pipeline step 9.  Shuffles BMD/DMD labels among the 28 patients only (11/17).
 suppressPackageStartupMessages({library(data.table); library(limma); library(fgsea)
                                 library(BiocParallel); library(ggplot2)})
 set.seed(20261102)
@@ -73,7 +73,7 @@ cat("families with label-shuffle p < 0.05   :", res[shuffle_p < 0.05, .N], "\n")
 cat("families passing BOTH                  :", res[fgsea_padj < 0.05 & shuffle_p < 0.05, .N], "\n")
 cat("\n== miR-29 ==\n"); print(res[family_id == "miR-29-3p"])
 
-## ---- shared / BMD-only / DMD-only, from HERE (CLAUDE.md step 9) -----------
+## ---- shared / BMD-only / DMD-only, from HERE (step 9) -----------
 have8 <- file.exists("results/tables/08_family_shuffle_p.tsv")
 if (!have8) cat("\nNOTE: results/tables/08_family_shuffle_p.tsv not found (step 8 has not run).\n",
                 "Skipping the shared/BMD-only/DMD-only classification; rerun this script,\n",

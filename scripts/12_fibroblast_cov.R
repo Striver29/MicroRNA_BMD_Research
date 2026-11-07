@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # 12_fibroblast_cov.R -- does the footprint survive adjusting for how much fibroblast is
-# in the biopsy?  CLAUDE.md s6 step 12.
+# in the biopsy?  Pipeline step 12.
 suppressPackageStartupMessages({library(data.table); library(limma); library(fgsea); library(ggplot2)})
 set.seed(42)
 pick <- function(f) { a <- file.path("inputs", f); if (file.exists(a)) a else file.path("inputs/auto", f) }
@@ -12,7 +12,7 @@ fmk <- fread(pick("fibroblast_markers.tsv"))
 
 ## ---- the score ------------------------------------------------------------
 # Only markers that are NOT in a fibrosis set, so the score is "how much fibroblast is here",
-# not "how much scar protein is here" (CLAUDE.md step 12).
+# not "how much scar protein is here" (step 12).
 use <- intersect(fmk[in_fibrosis_set == FALSE, gene_symbol], rownames(mat))
 cat("fibroblast markers available:", nrow(fmk), " not in a fibrosis set:",
     fmk[in_fibrosis_set == FALSE, .N], " of those on the array:", length(use), "\n")
@@ -30,7 +30,7 @@ print(sheet[, .(n = .N, mean = round(mean(fibro), 3), sd = round(sd(fibro), 3),
                 min = round(min(fibro), 3), max = round(max(fibro), 3)), by = group])
 cat("\nANOVA of the score on group: p =",
     signif(anova(lm(fibro ~ group, data = sheet))$`Pr(>F)`[1], 3), "\n")
-cat("CAVEAT (CLAUDE.md step 12): scar load genuinely differs by group, so this covariate\n")
+cat("CAVEAT (step 12): scar load genuinely differs by group, so this covariate\n")
 cat("absorbs real disease signal too. Read the result as 'does the footprint survive',\n")
 cat("not as the main estimate.\n")
 dir.create("results/tables", recursive = TRUE, showWarnings = FALSE)

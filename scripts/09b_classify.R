@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# 09b_classify.R -- completes CLAUDE.md s6 step 9: the shared / BMD-only / DMD-only table.
+# 09b_classify.R -- completes pipeline step 9: the shared / BMD-only / DMD-only table.
 #
 # Why this script exists. 09_bmd_vs_dmd.R ran on 3 Nov at 01:49, before step 8 had finished
 # (08_family_shuffle_p.tsv was not written until 05:46). Its final block needs that file, so
@@ -18,7 +18,7 @@
 # DMD, and the direct BMD-vs-DMD shuffle gives q = 0.60. Both raised, no difference -> "shared".
 # Family Y: padj 0.80 in BMD, padj 0.01 in DMD, direct q = 0.01 -> differs, only DMD -> "DMD-only".
 #
-# TWO classifications are produced, because CLAUDE.md s10 requires both yardsticks:
+# TWO classifications are produced, because both yardsticks are reported:
 #   (a) the spec one, using fgsea's padj to decide "raised vs controls";
 #   (b) an honest one, using step 8's patient-label shuffle p instead.
 # (b) matters because this project's central finding is that fgsea's padj is overconfident.

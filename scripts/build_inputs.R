@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# build_inputs.R -- build the inputs Hamza owns (CLAUDE.md s4) into inputs/auto/.
-# Never overwrites anything in inputs/. Every file built here is logged in docs/handoffs.md.
+# build_inputs.R -- build the inputs Hamza owns into inputs/auto/.
+# Never overwrites anything in inputs/.
 suppressPackageStartupMessages({library(data.table); library(msigdbr)})
 set.seed(1)
 dir.create("inputs/auto", recursive = TRUE, showWarnings = FALSE)
@@ -114,6 +114,6 @@ cat("fibroblast markers:", nrow(fmk), " of which also in a fibrosis set:",
 w(fmk, "fibroblast_markers.tsv")
 
 ## ====================== 7. pig_mirnas.tsv ==================================
-# CLAUDE.md s4: build this ONLY from Reschke et al. 2026 Table 1. Not obtained -> step 15 blocked.
+# Build this ONLY from Reschke et al. 2026 Table 1. Not obtained -> step 15 blocked.
 cat("\npig_mirnas.tsv NOT built: Reschke et al. 2026 Table 1 not obtained. Step 15 stays BLOCKED.\n")
 cat("\nDone.\n")
