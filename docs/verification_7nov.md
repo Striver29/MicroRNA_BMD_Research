@@ -129,3 +129,58 @@ use them; quotes in `docs/fact_check.md`):
 
 **Do not cite:** Xie 2024; Reschke et al. 2026 (step 15 dropped); Su et al. 2015 for "ECM up
 with age" (that line describes Zahn et al. 2006).
+
+---
+
+## 5. Reproducibility test: the pipeline re-run from scratch (7 Nov)
+
+**Setup.** Fresh Linux VM: Ubuntu 24.04, x86-64, 4 cores, 15 GB. R 4.6.2 and Bioconductor 3.23,
+with **every package version identical to `results/sessionInfo.txt`** (limma 3.68.5, fgsea 1.38.0,
+oligo 1.76.0, BiocParallel 1.46.0, data.table 1.18.6.1, ggplot2 4.0.3, AnnotationDbi 1.74.0,
+GEOquery 2.80.1, pd.hg.u133.plus.2 3.12.0, hgu133plus2.db 3.13.0). Installed from CRAN's Ubuntu
+apt repo plus r2u binaries; the two annotation packages came via BiocManager. Raw data were
+re-downloaded from GEO by step 1. **Scripts ran unchanged.** Outputs were compared with the frozen
+versions in git, then the frozen versions were restored; no regenerated result was committed.
+
+| Step | Settings | Time here | Result vs frozen |
+|---|---|---|---|
+| 0, 1 | — | 30 s | ✅ sample sheet **byte-identical**; 6/11/17/15 asserted |
+| 2 RMA + QC | — | 61 s | ✅ ≤ 4×10⁻¹⁰ relative; same flags (GSM2934803, GSM2934813), 0 RLE/NUSE flags |
+| 3 collapse | `LC_ALL=C.UTF-8` | 4 s | ✅ same genes, values to 9×10⁻¹⁵; logs "genes with >1 probe: 11043" (now verified) |
+| 4 limma | — | 1 s | ✅ collagen table **byte-identical**; full tables ≤ 7×10⁻¹¹ |
+| 5 inputs | — | 1 s | ✅ **byte-identical** |
+| 6, 7, 10a, 12 | — | 1–2 min each | ✅ ≤ 2×10⁻¹³; leading-edge summary **byte-identical** |
+| 11 UTR null | N_DRAW 1000 | 2.6 min | ✅ ≤ 10⁻¹⁵; 25/25 survive |
+| 13 leave-one-out | — | 8.9 min | ✅ ≤ 10⁻¹³; 2.120–2.186, 17/17 |
+| 14 subsample | N_DRAW 100 | 29 min | ✅ ≤ 5×10⁻¹⁵; median 2.167, 53.0% |
+| 09b classify, 10b2 | on frozen 8/9/10b outputs | < 15 s | ✅ classification ≤ 2×10⁻¹³; calibrated curve **byte-identical** |
+| 09b miR-29 null | 500 shuffles | 8 min | ✅ **all 496 null values identical** (difference 0); p = 0.2394366 |
+| 8 shuffles | first **8** of 500, NPERM 10000 | 10 min | ✅ shuffles 1–8 match the frozen ones to 7×10⁻¹⁶; real r 0.912255 |
+| 9 BMD vs DMD | first **8** of 500, NPERM 10000 | 5.5 min | ✅ runs end to end, including the classification block that crashed on 3 Nov. Not comparable shuffle by shuffle (see finding 5) |
+| 10b detection | 2 reps × 6 f, NPERM 10000 | 11 min | ✅ all 12 simulations **identical** to the frozen ones (difference 0) |
+
+Every shuffle and simulation is seeded by its own index (`set.seed(100000 + i)`, etc.), so a short run
+reproduces the first runs of the full one exactly. Full reruns of 8, 9 and 10b were **not** done.
+Estimated at this VM's speed: about 10 h, 6 h and 9 h.
+
+**Findings for the Methods / README**
+1. **Gene order depends on the locale.** `03_annotate_collapse.R` line 34 sorts with base
+   `order()`, which follows the system collation. The frozen run used `C.UTF-8`, which sorts
+   case-insensitively; a plain `C` locale sorts capitals first. Run with `LC_ALL=C.UTF-8` to
+   reproduce `gene_matrix.rds` row order. **No downstream number depends on it:** steps 6, 7,
+   10a and 12 gave the same results under both orders.
+2. **Last-digit floating-point differences** (≤ 4×10⁻¹⁰) come from a different CPU and maths
+   library (Mac ARM vs Linux x86). No reported number changes.
+3. **Results do not depend on core count:** N_CORE 4 here reproduced runs made with 4, 7 and 16.
+4. **⚠ Script defaults are not the settings that produced the paper.** `08_shuffle_baseline.R`
+   defaults to `N_SHUFFLE=1000 NPERM_NULL=1000` and `09_bmd_vs_dmd.R` to `N_SHUFFLE=1000`. The
+   frozen results used **`N_SHUFFLE=500 NPERM_NULL=10000`** for both, and `N_REP=100 NPERM=10000`
+   for 10b. A bare `Rscript scripts/08_shuffle_baseline.R` does **not** reproduce the paper.
+   Give the exact command lines in Methods or a README (they are in `scripts/run_rest.sh` and
+   `docs/SESSION_01_HANDOFF.md`).
+5. **fgsea's NES for a family depends slightly on which other families are tested with it.**
+   Same seed and same ranks give miR-29 −1.591009 with all 128 families and −1.589833 alone. This
+   is why step 9 (all families) and `09b_mir29_null_figure.R` (miR-29 only) differ by up to 0.004
+   per shuffle, while both give p = 0.2394. Step 9's per-shuffle matrix
+   (`results/rds/bmd_vs_dmd.rds`) is not in the repo, so its full null cannot be compared shuffle
+   by shuffle. Commit it if a full audit trail is wanted.
