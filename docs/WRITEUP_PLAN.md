@@ -596,7 +596,7 @@ Per-figure axis notes and worked example points are in `docs/figure_notes.md`.
 | ~~Spot-check 2–3 GSM titles by hand on the GEO page~~ | **Done 7 Nov, all 49 samples, not just 2–3:** GEO's own records match `01_sample_sheet.tsv` on group, title, age, severity, GPL570, vastus lateralis and CEL file name, with 0 mismatches. See `docs/verification_7nov.md` | done |
 | Goeman & Bühlmann 2007; Wu & Smyth 2012; Subramanian 2005; Efron & Tibshirani 2007 | **Cleared 7 Nov** against source text, with quotes and cautions in `docs/fact_check.md` | done |
 | Age-dependence of muscle collagen expression | **Partial, 7 Nov:** Schaiter 2024 (human) + Listrat 2026 (mouse); caveat wording drafted in `docs/fact_check.md` | Hamza |
-| **Eisenberg 2007 has a published correction** (*PNAS* 2008;105(1):399, PMC2224226) | Found 7 Nov; not yet read. Our Eisenberg facts have no recorded source-text check. **Read the paper and the correction before citing any Eisenberg number** | Hamza |
+| **Eisenberg 2007 has a published correction** (*PNAS* 2008;105(1):399, PMC2224226) | **Cleared 7 Nov** against the PMC full text: 6 BMD, the miR-29c/COL3A1/COL1A2 folds and the DMD/Miyoshi linkage all confirmed. The correction fixes two authors' affiliations only. One rewording: of the five broadly dysregulated miRNAs, three fell below 1.5-fold in BMD (not "only miR-146b and miR-221 passed in BMD"). See `docs/fact_check.md` | done |
 | miRNA Tissue Atlas 2025 exact citation | **Cleared 7 Nov:** Rishik et al. 2025, *NAR* 53(D1):D129–D137, doi:10.1093/nar/gkae1036, the version the atlas site asks users to cite. See `docs/fact_check.md` | done |
 | Rubenstein et al. 2020 | **Corrected 7 Nov:** the PMID is **31937892** (*Sci Rep* 10:229, doi:10.1038/s41598-019-57110-6). The old 32042044 was a different paper. See `docs/fact_check.md` | done |
 | Eisenberg "5 BMD", "GSE3307 = same dataset" | Not found. **The checked figure is 6 BMD.** Likely origin of the confusion, per Dadgar 2014's text: GSE3307 is the Bakay et al. 2006 dataset, which has *"BMD (n = 5)"* | — |
@@ -609,7 +609,7 @@ Per-figure axis notes and worked example points are in `docs/figure_notes.md`.
 seed `AGCACCA` with members 29a/b/c-3p; Dadgar et al. 2014 as the source publication. **Eisenberg
 2007's figures** (6 BMD samples, miR-146b/miR-221 as the only BMD passes, linkage significant only
 in DMD and Miyoshi, DMD miR-29c about 6-fold down with COL3A1 about 6× and COL1A2 about 5× up) are
-**on hold** until the paper and its 2008 correction are read (row above).
+**cleared 7 Nov** against the full text (row above), with one rewording: three of the five broadly dysregulated miRNAs fell below 1.5-fold in BMD.
 
 ---
 
